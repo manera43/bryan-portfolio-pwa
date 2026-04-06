@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRYAN | Portfolio</title>
+
+<!-- Web App Manifest for PWA -->
+<link rel="manifest" href="manifest.json">
+<!-- Theme color for browser UI -->
+<meta name="theme-color" content="#0a0a0a">
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+<style>
+:root { --accent: #00FF88; }
+* { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: #0a0a0a;
+  color: #e0e0e0;
+  overflow-x: hidden;
+}
+body *:not(canvas) { position: relative; z-index: 1; }
+canvas {
+  position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+  z-index: -1;
+}
+
+/* Navbar */
+nav {
+  position: fixed; top: 0; width: 100%;
+  display: flex; justify-content: space-between; align-items: center;
+  background: rgba(10,10,10,0.65); backdrop-filter: blur(20px);
+  padding: 20px 40px; z-index: 10;
+  box-shadow: 0 0 15px var(--accent);
+}
+.logo img { height: 55px; filter: drop-shadow(0 0 8px var(--accent)); }
+nav ul { list-style: none; display: flex; gap: 25px; }
+nav ul li a {
+  color: #e0e0e0; text-decoration: none; font-size: 18px; transition: 0.3s;
+}
+nav ul li a:hover {
+  color: var(--accent); text-shadow: 0 0 10px var(--accent);
+}
+
+/* Hero */
+.hero {
+  display: flex; align-items: center; justify-content: space-between;
+  max-width: 1200px; margin: 150px auto 100px; padding: 0 20px;
+}
+.hero-text { flex: 1; text-align: center; }
+.typing {
+  font-family: 'Orbitron', sans-serif; font-size: 80px; color: var(--accent);
+  white-space: nowrap; overflow: hidden; border-right: 3px solid var(--accent);
+  animation: typing 6s steps(8, end) infinite alternate, blink 0.8s infinite;
+}
+@keyframes typing { from { width: 0; } to { width: 8ch; } }
+@keyframes blink { 50% { border-color: transparent; } }
+#subtext {
+  margin-top: 20px; font-size: 24px; color: #ccc; opacity: 0;
+  transition: opacity 1s;
+}
+.hero img {
+  width: 400px; flex: 1;
+  filter: drop-shadow(0 0 30px var(--accent));
+  animation: float 6s ease-in-out infinite, parallax 20s linear infinite;
+}
+@keyframes float { 0%,100%{transform:translateY(0);}50%{transform:translateY(-20px);} }
+@keyframes parallax { 0%{transform: translateY(0);} 50%{transform: translateY(-10px);} 100%{transform: translateY(0);} }
+
+/* Sections */
+section {
+  max-width: 1200px; margin: 100px auto; padding: 0 20px;
+}
+h2 {
+  font-family: 'Orbitron', sans-serif; font-size: 36px; color: var(--accent);
+  margin-bottom: 30px;
+}
+h2::after {
+  content: ''; display: block; width: 80px; height: 4px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  margin-top: 8px;
+}
+.card-container {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 20px;
+}
+.card {
+  background: rgba(255,255,255,0.05); backdrop-filter: blur(10px);
+  border-radius: 20px; box-shadow: 0 0 20px var(--accent);
+  padding: 20px; text-align: center; transition: 0.4s ease;
+}
+.card img {
+  width: 60px;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 8px 15px rgba(0, 255, 136, 0.5));
+  transform: perspective(800px) rotateX(5deg) rotateY(-5deg);
+  transition: transform 0.3s, filter 0.3s;
+}
+
+.card img:hover {
+  transform: perspective(800px) rotateX(0) rotateY(0) scale(1.1);
+  filter: drop-shadow(0 12px 25px rgba(0, 255, 136, 0.7));
+}
+
+.skill-bar { background: #222; border-radius: 10px; overflow: hidden; margin-top: 10px; height: 20px; }
+.skill-bar-fill {
+  height: 100%; background: var(--accent); text-align: right;
+  color: #0a0a0a; font-weight: bold; line-height: 20px; padding-right: 8px;
+}
+
+/* Contact */
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  font-size: 20px;
+}
+.contact-info div {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.contact-icon {
+  width: 30px;
+  height: 30px;
+}
+.contact-info a {
+  color: #e0e0e0;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.contact-info a:hover {
+  color: var(--accent);
+  text-shadow: 0 0 10px var(--accent);
+}
+
+/* Divider Line Before Footer */
+.bottom-divider {
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  box-shadow: 0 0 15px var(--accent);
+  margin-top: 100px;
+}
+
+/* Back To Top */
+#backToTop {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  font-size: 20px;
+  color: var(--accent);
+  background: rgba(0, 255, 136, 0.08);
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 0 15px var(--accent);
+  text-decoration: none;
+  display: none;
+  transition: transform 0.3s, color 0.3s, box-shadow 0.3s;
+}
+#backToTop:hover {
+  transform: scale(1.2);
+  color: #fff;
+  box-shadow: 0 0 25px var(--accent);
+}
+
+/* Fade-In Animation */
+.fade-in { opacity: 0; transform: translateY(20px); transition: 1s; }
+.fade-in.show { opacity: 1; transform: translateY(0); }
+
+/* Footer */
+footer {
+  max-width: 1200px; margin: 40px auto; padding: 40px 20px;
+  text-align: center; font-size: 18px; color: #888;
+}
+
+/* Slideshow Modal */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+}
+.modal-content {
+  position: relative;
+  max-width: 80%;
+  max-height: 80%;
+  z-index: 10000;
+}
+.modal-content img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 0 30px var(--accent);
+}
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 40px;
+  color: var(--accent);
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.3s;
+}
+.arrow:hover {
+  color: #fff;
+}
+.arrow.left {
+  left: -60px;
+}
+.arrow.right {
+  right: -60px;
+}
+.close {
+  position: absolute;
+  top: -50px;
+  right: 0;
+  font-size: 30px;
+  color: var(--accent);
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.close:hover {
+  color: #fff;
+}
+
+/* Responsive */
+@media(max-width: 768px){
+  .hero { flex-direction: column; }
+  .hero img { width: 300px; margin-top: 30px; }
+  .typing { font-size: 50px; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<nav>
+  <div class="logo"><img src="mylogo.png" alt="logo"></div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#programming">Programming Skills</a></li>
+    <li><a href="#technical">Technical Skills</a></li>
+    <li><a href="#softskills">Soft Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero fade-in">
+  <div class="hero-text">
+    <h1 class="typing">BRYAN</h1>
+    <p id="subtext"></p>
+  </div>
+  <img src="anime.png" alt="Anime Character">
+</section>
+
+<section id="about" class="fade-in">
+  <h2>About Me</h2>
+  <p>Hello! I’m Bryan P. Manera, an aspiring front-end developer passionate about creating clean, responsive, and user-friendly web interfaces. Always eager to learn more and bring ideas to life!</p>
+</section>
+
+<section id="programming" class="fade-in">
+  <h2>Programming Skills</h2>
+  <div class="card-container">
+    <div class="card"><img src="html-logo.png"><div class="skill-bar"><div class="skill-bar-fill" style="width:40%">40%</div></div></div>
+    <div class="card"><img src="css.png"><div class="skill-bar"><div class="skill-bar-fill" style="width:30%">30%</div></div></div>
+    <div class="card"><img src="js.png"><div class="skill-bar"><div class="skill-bar-fill" style="width:15%">15%</div></div></div>
+    <div class="card"><img src="csharp.png"><div class="skill-bar"><div class="skill-bar-fill" style="width:20%">20%</div></div></div>
+  </div>
+</section>
+
+<section id="technical" class="fade-in">
+  <h2>Technical Skills</h2>
+  <div class="card-container">
+    <div class="card"><img src="xamp.png"></div>
+    <div class="card"><img src="ps.png"></div>
+    <div class="card"><img src="canva.png"></div>
+    <div class="card"><img src="ibis.png"></div>
+    <div class="card"><img src="cc.png"></div>
+    <div class="card"><img src="vc.png"></div>
+  </div>
+</section>
+
+<section id="softskills" class="fade-in">
+  <h2>Soft Skills</h2>
+  <div class="card-container">
+    <div class="card">Teamwork</div>
+    <div class="card">Emotional Intelligence</div>
+    <div class="card">Creativity</div>
+    <div class="card">Leadership</div>
+  </div>
+</section>
+
+<section id="experience" class="fade-in">
+  <h2>Experience</h2>
+  <div class="card-container">
+    <div class="card">Freelance Video Editing</div>
+    <div class="card">Logo Design</div>
+    <div class="card">Poster Design</div>
+    <div class="card">Song Cover Templates</div>
+    <div class="card">Commissioned Graphic Design</div>
+  </div>
+</section>
+
+<section id="projects" class="fade-in">
+  <h2>Projects</h2>
+  <div class="card-container">
+    <div class="card"><img src="PR.jpg" data-index="0"></div>
+    <div class="card"><img src="dashb.jpg" data-index="1"></div>
+    <div class="card"><img src="clinic.jpg" data-index="2"></div>
+  </div>
+</section>
+
+<section id="contact" class="fade-in">
+  <h2>Contact</h2>
+  <div class="contact-info">
+    <div>
+      <img src="email.png" alt="Gmail" class="contact-icon">
+      <a href="mailto:princebryan248@gmail.com">princebryan248@gmail.com</a>
+    </div>
+    <div>
+      <img src="fb.png" alt="Facebook" class="contact-icon">
+      <a href="https://www.facebook.com/share/17DJ5cJgF4/?mibextid=qi2Omg" target="_blank">facebook.com/bryasiano</a>
+    </div>
+    <div>
+      <img src="ig.png" alt="Instagram" class="contact-icon">
+      <a href="https://www.instagram.com/bryasiano/" target="_blank">instagram.com/bryasiano</a>
+    </div>
+  </div>
+</section>
+
+<div class="bottom-divider"></div>
+<footer>© 2025 Bryan P. Manera</footer>
+<a href="#" id="backToTop">↑<i class="fas fa-arrow-up"></i></a>
+
+<!-- Slideshow Modal -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <span class="arrow left">&larr;</span>
+    <img id="modal-img" src="" alt="Project Image">
+    <span class="arrow right">&rarr;</span>
+  </div>
+</div>
+
+<script>
+// Fade In
+const faders = document.querySelectorAll('.fade-in');
+const appear = new IntersectionObserver((entries, observer) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold: 0.1});
+faders.forEach(f => appear.observe(f));
+
+// Subtext animation
+const subtexts = ["Aspiring Front-End Developer", "UI Designer", "Creative Coder"];
+let subIndex = 0;
+const subEl = document.getElementById("subtext");
+
+function rotateSubtext() {
+  subEl.style.opacity = 0;
+  setTimeout(() => {
+    subEl.textContent = subtexts[subIndex];
+    subEl.style.opacity = 1;
+    subIndex = (subIndex + 1) % subtexts.length;
+  }, 500);
+}
+
+rotateSubtext();
+setInterval(rotateSubtext, 4000);
+
+// Back to Top
+const backToTop = document.getElementById('backToTop');
+window.onscroll = () => {
+  backToTop.style.display = window.scrollY > 300 ? 'flex' : 'none';
+};
+
+// Particles
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+let particlesArray = [];
+
+class Particle {
+  constructor(){
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.size = Math.random() * 2 + 1;
+    this.speedX = (Math.random() - 0.5) * 0.5;
+    this.speedY = (Math.random() - 0.5) * 0.5;
+  }
+  update(){
+    this.x += this.speedX;
+    this.y += this.speedY;
+    if(this.x > canvas.width) this.x = 0;
+    if(this.x < 0) this.x = canvas.width;
+    if(this.y > canvas.height) this.y = 0;
+    if(this.y < 0) this.y = canvas.height;
+  }
+  draw(){
+    ctx.fillStyle = 'rgba(255,255,255,0.15)';
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+function init(){
+  particlesArray = [];
+  for(let i = 0; i < 100; i++) {
+    particlesArray.push(new Particle());
+  }
+}
+
+function animate(){
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particlesArray.forEach(p => {
+    p.update();
+    p.draw();
+  });
+  requestAnimationFrame(animate);
+}
+
+init();
+animate();
+
+window.addEventListener('resize', () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  init();
+});
+
+// Slideshow functionality
+const modal = document.getElementById('modal');
+const modalImg = document.getElementById('modal-img');
+const closeBtn = document.querySelector('.close');
+const leftArrow = document.querySelector('.arrow.left');
+const rightArrow = document.querySelector('.arrow.right');
+const projectImages = document.querySelectorAll('#projects .card img');
+const images = ['PR.jpg', 'dashb.jpg', 'clinic.jpg'];
+let currentIndex = 0;
+
+projectImages.forEach(img => {
+  img.addEventListener('click', (e) => {
+    currentIndex = parseInt(e.target.getAttribute('data-index'));
+    modalImg.src = images[currentIndex];
+    modal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+  });
+});
+
+closeBtn.addEventListener('click', () => {
+  modal.style.display = 'none';
+  document.body.style.overflow = 'auto';
+  document.documentElement.style.overflow = 'auto';
+});
+
+leftArrow.addEventListener('click', () => {
+  currentIndex = (currentIndex - 1 + images.length) % images.length;
+  modalImg.src = images[currentIndex];
+});
+
+rightArrow.addEventListener('click', () => {
+  currentIndex = (currentIndex + 1) % images.length;
+  modalImg.src = images[currentIndex];
+});
+</script>
+
+<!-- Link to app.js for Service Worker registration -->
+<script src="app.js"></script>
+
+</body>
+</html>
